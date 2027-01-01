@@ -1,0 +1,18 @@
+[
+  {
+    "fileName": "tlc_switch-1.1.3-ec9e92b1-forced.zigbee",
+    "fileVersion": 4294967295,
+    "fileSize": 151618,
+    "url": "https://raw.githubusercontent.com/romasku/tuya-zigbee-switch/c48d237b06bf27cf5450f095ca8bff35b96c1fc8/bin/end_device/REMOTE_TUYA_SWITCH_TS0043_1_END_DEVICE/tlc_switch-1.1.3-ec9e92b1-forced.zigbee",
+    "imageType": 45637,
+    "manufacturerCode": 4417,
+    "sha512": "898061d949537ba711a3139b53a46afd0b456013daa7a3998ce4afe1ce328de737638326fe7be4a423190de68fff8ded7c63a3f97fb93ece8ec181d762b0e3db",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "sj7jbgks"
+    ],
+    "modelId": "TS0043-MB",
+    "minFileVersion": 285421569,
+    "maxFileVersion": 285421569
+  }
+]
