@@ -16,6 +16,25 @@
 #include "hal/telink_zigbee_hal.h"
 #include "hal/zigbee.h"
 
+#if PM_ENABLE
+// On battery scene remotes the key LEDs double as network indicators.
+// Only keep the output driven during a live single key pulse. Ignore
+// pairing, steady LEDs and timers which could not be allocated.
+static bool key_flash_active(void) {
+    const unsigned count = sizeof(network_indicator.leds) /
+                           sizeof(network_indicator.leds[0]);
+    for (unsigned i = 0; i < count; ++i) {
+        const led_t *led = network_indicator.leds[i];
+        if (led && led->on && led->blink_times_left == 1 &&
+            led->blink_time_on == LED_PRESS_FLASH_MS &&
+            led->blink_task.platform_struct.ev_timer_handle != NULL) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
+
 int real_main(startup_state_e state);
 
 static _attribute_ram_code_sec_ bool is_bootloader_mode(void) {
@@ -87,6 +106,11 @@ int real_main(startup_state_e state) {
 
 #if PM_ENABLE
         if (!tl_stackBusy() && zb_isTaskDone()) {
+            // Keep driving the LED until its OFF callback. Do not block
+            // the Zigbee stack, other buttons, or the watchdog meanwhile.
+            if (battery.pin != HAL_INVALID_PIN && key_flash_active()) {
+                continue;
+            }
             telink_gpio_hal_setup_wake_ups();
             // Only use deep retention for battery devices,
             // as it messes with GPIO output state, and relays cannot be

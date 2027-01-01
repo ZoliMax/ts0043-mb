@@ -1,6 +1,8 @@
 #ifndef _LED_H_
 #define _LED_H_
 
+#define LED_PRESS_FLASH_MS 50
+
 #include "hal/gpio.h"
 #include "hal/tasks.h"
 #include <stdint.h>

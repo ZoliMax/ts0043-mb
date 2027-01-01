@@ -34,7 +34,10 @@ static void led_blink_handler(void *arg) {
         if (led->blink_times_left != LED_BLINK_FOREVER) {
             led->blink_times_left--;
         }
-        hal_tasks_schedule(&led->blink_task, led->blink_time_off);
+        // A trailing OFF callback can cut the next press short.
+        if (led->blink_times_left != 0) {
+            hal_tasks_schedule(&led->blink_task, led->blink_time_off);
+        }
     } else {
         led->on = 1;
         hal_gpio_write(led->pin, led->on_high);
