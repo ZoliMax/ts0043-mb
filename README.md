@@ -1,5 +1,7 @@
 # TS0043-MB · подсветка клавиш на 50 мс
 
+> **Обновление с регулировкой вспышки.** В [ZoliMax/tuya-zigbee-led](https://github.com/ZoliMax/tuya-zigbee-led) доступна [TS0043-MB 1.1.3-ledcfg-02](https://github.com/ZoliMax/tuya-zigbee-led/blob/main/ota/TS0043-MB-1.1.3-ledcfg-02.zigbee) и [конвертер](https://github.com/ZoliMax/tuya-zigbee-led/blob/main/converters/ts0043_ledcfg.js) для настройки от 0 до 250 мс. Профиль предназначен для sj7jbgks с уже установленной совместимой прошивкой romasku End Device. В этом репозитории сохранена прежняя сборка с фиксированными 50 мс. Индексы ниже относятся только к ней.
+
 Экспериментальная сборка для трёхклавишной батарейной кнопки **TS0043-MB / sj7jbgks** на Telink TLSR8258. Предназначена для обновления поверх **romasku 1.1.3-ec9e92b1 End Device**. Переход с заводской Tuya сюда не входит.
 
 ## Установка в Zigbee2MQTT
